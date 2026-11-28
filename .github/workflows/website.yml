@@ -26,10 +26,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ -f "package-lock.json" ]; then
+            npm ci --legacy-peer-deps
+          elif [ -f "bun.lock" ] || [ -f "bun.lockb" ]; then
+            bun install --frozen-lockfile
+          else
+            npm install --legacy-peer-deps
+          fi
 
       - name: Type check
         run: npm run lint
@@ -47,8 +56,9 @@ jobs:
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
         run: npm run build
 
-      - name: Preserve CNAME file if present in repository
+      - name: Prepare SPA fallback and CNAME
         run: |
+          cp dist/index.html dist/404.html
           if [ -f "CNAME" ] && [ ! -f "dist/CNAME" ]; then
             cp CNAME dist/CNAME
           fi

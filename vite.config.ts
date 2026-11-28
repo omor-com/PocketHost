@@ -5,8 +5,17 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+function normalizeBasePath(raw?: string): string {
+  const trimmed = raw?.trim();
+  if (!trimmed || trimmed === '/') {
+    return '/';
+  }
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
 export default defineConfig(() => {
-  const basePath = process.env.VITE_BASE_PATH || '/';
+  const basePath = normalizeBasePath(process.env.VITE_BASE_PATH);
 
   return {
     base: basePath,
@@ -17,7 +26,7 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
         manifest: {
-          id: '/',
+          id: basePath,
           name: 'PocketHost Studio',
           short_name: 'PocketHost',
           description:

@@ -52,8 +52,10 @@ Original Developer Attribution: **Muhammed Omor** (`https://github.com/halalcode
 ## Local Development & Commands
 
 ```bash
-# Install dependencies
-npm ci
+# Install dependencies (uses bun.lock or npm fallback)
+bun install --frozen-lockfile
+# Or with npm:
+# npm install --legacy-peer-deps
 
 # Start local dev server on port 3000
 npm run dev
@@ -86,7 +88,7 @@ Recommended token permissions:
 ## GitHub Pages & Custom Domain Setup
 
 1. In your GitHub repository, open **Settings → Pages**.
-2. Choose **GitHub Actions** as the source (recommended when using `.github/workflows/website.yml`), or select your publishing branch.
+2. Under **Build and deployment → Source**, choose **GitHub Actions** (required so `.github/workflows/website.yml` publishes the built `dist/` app rather than raw source files from `main`).
 3. For a **subdomain** (e.g., `www.example.com`), configure a `CNAME` DNS record at your registrar pointing to `<your-username>.github.io`.
 4. For an **apex domain** (e.g., `example.com`), configure GitHub Pages `A` records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and optional `AAAA` records (`2606:50c0:8000::153` – `8003::153`).
 5. In PocketHost Studio's **Domains** tab, save the domain, click **Verify DNS (DoH)**, click **Apply to GitHub Pages**, and optionally commit a `CNAME` file.
@@ -97,8 +99,8 @@ Recommended token permissions:
 ## GitHub Actions Automation
 
 ### 1. Website Deployment (`.github/workflows/website.yml`)
-- Runs `npm ci`, `npm run lint`, `npm test`, and `npm run build` on pushes to `main` or manual dispatch.
-- Uses `actions/configure-pages@v5` to detect custom domain / project subpath (`VITE_BASE_PATH`).
+- Installs dependencies via `bun.lock` (`bun install --frozen-lockfile`, with `npm` fallback), then runs `npm run lint`, `npm test`, and `npm run build` on pushes to `main` or manual dispatch.
+- Uses `actions/configure-pages@v5` to detect custom domain / project subpath (`VITE_BASE_PATH`), and generates `dist/404.html` for SPA fallback.
 - Preserves an existing root `CNAME` file if present and deploys `dist/` using least-privilege permissions (`contents: read`, `pages: write`, `id-token: write`).
 
 ### 2. Android APK & AAB Builds (`.github/workflows/android.yml`)
