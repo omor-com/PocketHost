@@ -1,0 +1,6 @@
+{
+  "name": "PocketHost Studio",
+  "description": "Mobile-first multi-repository GitHub website hosting engine, file explorer, custom domain manager, and deployment console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1111 @@
+POCKETHOST STUDIO — COMPLETE MASTER UPGRADE PROMPT
+
+Existing Project Preservation, Professional Web Platform, Custom Domain Manager, GitHub Automation, Security Hardening, and Android App
+
+You are a senior full-stack engineer, TypeScript architect, GitHub API specialist, web hosting platform developer, Android engineer, Capacitor specialist, application security engineer, UI/UX designer, QA engineer, and GitHub Actions CI/CD specialist.
+
+Your task is to transform my existing PocketHost Studio project into a professional, production-oriented, mobile-first website management and GitHub hosting platform that works as both:
+
+1. A complete website accessible directly through a browser URL.
+2. An installable Android application built from the same primary web application codebase.
+
+I will upload my existing project as a ZIP file or provide its source code. You MUST inspect the actual source code before modifying anything.
+
+This is an existing-project upgrade, NOT permission to discard the existing project and build an unrelated application.
+
+---
+
+1. ABSOLUTE RULES — PRESERVE THE EXISTING PROJECT
+
+Before writing code:
+
+1. Extract and inspect the complete uploaded project.
+2. Identify its current architecture, entry points, dependencies, existing features, GitHub API implementation, local storage behavior, UI structure, repository management, file operations, and deployment configuration.
+3. Create a feature inventory and map every existing feature to its new implementation.
+4. Identify existing bugs and security vulnerabilities.
+5. Establish a working baseline and document any existing build or deployment failures.
+6. Propose a migration plan before performing destructive changes.
+
+Mandatory preservation rules:
+
+- Preserve all existing working features unless a change is explicitly required to fix a defect or security vulnerability.
+- Preserve existing user data, repository selections, settings, uploaded-file workflows, and compatible storage formats.
+- Preserve existing GitHub repository interactions and expected behavior.
+- Preserve the existing product identity: PocketHost Studio.
+- Preserve existing package identifiers and Android application identity if already present.
+- Do not reset or overwrite the user's GitHub repositories.
+- Never delete, rename, or move user files without explicit confirmation.
+- Never replace real functionality with mock data, fake buttons, placeholder pages, or simulated success messages.
+- Never claim that a website is deployed, a domain is verified, or an APK is built unless the corresponding operation actually succeeded.
+- Do not silently discard an existing feature because the new architecture is different.
+- If a migration is necessary, make it incremental, backward-compatible where possible, and reversible.
+- Do not expose, log, print, or commit any existing GitHub token or secret.
+- Do not hardcode personal credentials or repository-specific values into source code.
+
+If a required feature cannot be completed because credentials, permissions, hosting configuration, or backend infrastructure are unavailable, implement the safe parts, clearly document the limitation, and provide exact setup instructions.
+
+Required deliverables
+
+Provide:
+
+1. A complete updated source project.
+2. A clear project architecture.
+3. A working browser-based website.
+4. An Android project built from the same primary web application.
+5. GitHub Actions workflows for website deployment and Android APK/AAB builds.
+6. Automated tests and build validation.
+7. A detailed README with setup, configuration, deployment, security, and troubleshooting instructions.
+8. A feature-preservation report.
+9. A list of files created, modified, migrated, or removed, with reasons.
+10. Clear instructions for downloading the website build, APK, and AAB from GitHub Actions or GitHub Releases.
+
+Do not stop after writing a plan. Implement the project and validate it to the maximum extent possible in the available environment.
+
+---
+
+2. TECHNOLOGY AND ARCHITECTURE
+
+Inspect the existing codebase first and choose the least disruptive maintainable architecture.
+
+Preferred approach for a JavaScript-based project:
+
+- TypeScript for application logic.
+- HTML and CSS for structure and styling.
+- Vite for development and production builds when appropriate.
+- Vanilla TypeScript and CSS or another lightweight architecture if it fits the existing project better.
+- Capacitor for the Android application wrapper.
+- GitHub REST API for authorized repository operations.
+- GitHub Actions for CI, website deployment, and Android builds.
+- Automated testing appropriate to the selected architecture.
+
+Do not introduce React, Tailwind, a large UI framework, or unnecessary dependencies merely because they are popular. Use them only if the existing project or a clearly justified requirement benefits from them.
+
+Do not depend on remotely loaded JavaScript libraries or CDN assets at runtime if an equivalent local dependency can be bundled.
+
+The production website should be optimized for performance, accessibility, responsive layouts, and maintainability.
+
+Recommended logical modules:
+
+- Dashboard
+- Repository Manager
+- GitHub API Service
+- File Explorer
+- Code Editor
+- Asset Manager
+- Custom Domain Manager
+- Universal URL Manager
+- Deployment Center
+- Network and Connectivity Service
+- Authentication and Credential Management
+- Backup and Restore
+- Search and Quick Actions
+- Notifications
+- Localization
+- Theme Manager
+- Settings
+- Help Center
+
+These are logical modules, not a requirement to force a particular folder structure onto a working existing application.
+
+---
+
+3. PROFESSIONAL UI/UX DESIGN
+
+Redesign the interface to feel like a premium developer tool rather than a generic AI-generated dashboard.
+
+Design principles:
+
+- Clean, professional, minimal, modern visual language.
+- Mobile-first responsive layout.
+- Touch-friendly controls and sufficient tap targets.
+- Excellent readability on small Android screens.
+- Consistent spacing, typography, icons, borders, and component states.
+- Professional dark and light themes.
+- Dark theme as the default unless existing project behavior requires otherwise.
+- Smooth but restrained transitions.
+- Skeleton loading, empty states, confirmation dialogs, error states, and success feedback.
+- Accessible contrast and keyboard navigation.
+- No unnecessary animations, decorative clutter, excessive gradients, or emoji-based navigation.
+- Avoid oversized dashboard cards that consume the entire mobile screen.
+- Use a compact bottom navigation or an appropriate responsive navigation pattern on mobile.
+- Use a sidebar or suitable navigation layout on wider screens.
+- Support portrait orientation and mobile browsers.
+
+Required main sections:
+
+1. Dashboard
+2. Repositories
+3. Files
+4. Assets
+5. Domains
+6. Deployments
+7. Activity / History
+8. Settings
+9. Help
+
+Preserve the current navigation and features where practical, but improve their usability.
+
+Add a global loading indicator and consistent error handling.
+
+Every interactive control must perform its advertised action.
+
+---
+
+4. DASHBOARD AND REPOSITORY SWITCHER
+
+Create a dashboard showing real data from the selected GitHub account and repository.
+
+Display, when available:
+
+- Active repository and branch.
+- Repository owner and name.
+- Default branch.
+- Last successful deployment information.
+- Latest commit.
+- Current deployment status.
+- Custom domain status.
+- Recent file operations.
+- Recent deployment activity.
+- Relevant GitHub API or permission errors.
+- Quick actions.
+
+Quick actions should include:
+
+- Create file.
+- Create folder.
+- Upload files.
+- Open file explorer.
+- Upload image.
+- Copy website URL.
+- Manage custom domain.
+- Run or inspect deployment.
+- Open repository on GitHub.
+
+Repository Manager requirements:
+
+- Support multiple configured repositories.
+- Switch the active repository without losing unrelated settings.
+- Load repository-specific files, branches, domains, and deployment information.
+- Clearly indicate the currently active repository.
+- Allow adding and removing saved repository entries.
+- Confirm before removing a repository from the application's saved list.
+- Removing a saved entry must not delete the GitHub repository.
+- Preserve existing repository configuration and migrate it safely.
+
+Never invent repository information or show fake deployment metrics.
+
+---
+
+5. ADVANCED FILE EXPLORER
+
+Implement a reliable GitHub-backed file manager.
+
+Required operations:
+
+- List files and folders.
+- Navigate the repository root and nested folders.
+- Create files.
+- Create folders.
+- Read and edit supported text files.
+- Upload individual files.
+- Bulk-upload multiple files.
+- Rename files.
+- Move files and folders where supported.
+- Delete files and folders with explicit confirmation.
+- Copy file paths.
+- Copy raw URLs where available.
+- Copy website URLs.
+- Search filenames.
+- Sort and filter file lists.
+- Preview supported files.
+- Display file size and relevant metadata.
+- Show loading and progress states.
+- Handle large folders and API pagination where applicable.
+
+Important GitHub API rules:
+
+- Updating an existing file must include its current SHA when required by the GitHub Contents API.
+- Deleting a file must include the required SHA and commit message.
+- Handle concurrent modifications and stale SHA conflicts.
+- Handle GitHub API limits, timeouts, permission failures, missing files, and branch errors.
+- Do not overwrite existing files silently.
+- Detect name collisions during upload, move, rename, and bulk operations.
+- Explain that GitHub does not provide an atomic multi-file transaction through ordinary independent Contents API requests.
+- If a multi-file operation partially fails, report exactly which files succeeded and failed.
+- Never report an operation as successful until the API confirms it.
+
+Folder creation on GitHub generally requires creating a tracked file inside the folder, such as an appropriately handled ".gitkeep" file. Explain this behavior in the UI.
+
+Rename and move operations must be implemented safely. Where the operation requires copying and deleting, use a clear plan, preserve content, handle conflicts, and report partial failures.
+
+Do not silently remove unrelated files.
+
+---
+
+6. BUILT-IN CODE EDITOR
+
+Provide an integrated editor for supported text files, including:
+
+- HTML
+- CSS
+- JavaScript
+- TypeScript
+- JSON
+- Markdown
+- YAML
+- XML
+- Plain text
+- Other safely supported text formats
+
+Required features:
+
+- Syntax highlighting where supported by the chosen editor.
+- Line numbers where practical.
+- Find and replace.
+- Copy all.
+- Save changes.
+- Save status.
+- Unsaved changes warning.
+- File path and filename display.
+- Error feedback for invalid JSON or other supported validation.
+- Safe preview for HTML and related web content.
+- Mobile-friendly editing layout.
+
+Do not load arbitrary remote code into the application origin.
+
+If an editor library is needed, bundle and pin a maintained dependency instead of requiring a CDN at runtime.
+
+If a full IDE experience is too heavy for mobile, provide a reliable lightweight editor rather than a fake editor.
+
+---
+
+7. IMAGE AND ASSET HOSTING STUDIO
+
+Implement a dedicated asset management section.
+
+Features:
+
+- Upload images and other supported assets.
+- Bulk upload.
+- Image thumbnails and preview.
+- File size and type display.
+- Copy asset URL.
+- Rename and delete with confirmation.
+- Organize assets into repository folders.
+- Preserve filenames and directory paths.
+- Detect duplicate filenames.
+- Show upload progress and failure details.
+- Generate correct public URLs only when the asset is actually accessible through the configured hosting setup.
+
+Support common web formats such as PNG, JPEG, WebP, GIF, SVG, ICO, and other formats compatible with the selected hosting platform.
+
+Treat SVG and HTML-like content carefully during previews.
+
+Do not promise a universal CDN or direct-file hosting service if the configured hosting provider does not supply it.
+
+Distinguish among:
+
+- Repository file path.
+- Raw GitHub content URL.
+- GitHub Pages website URL.
+- Custom-domain URL.
+- External CDN URL, if explicitly configured.
+
+Do not incorrectly substitute one type of URL for another.
+
+---
+
+8. CUSTOM DOMAIN MANAGER
+
+Build a comprehensive Custom Domain Manager integrated with the active repository and hosting configuration.
+
+Required capabilities:
+
+- Add a custom domain.
+- Edit or remove a saved domain configuration.
+- Associate a domain with the appropriate repository and publishing configuration.
+- Support common subdomains such as "www.example.com".
+- Support apex domains such as "example.com" when the hosting provider supports them.
+- Display exact DNS setup instructions.
+- Explain CNAME records and apex-domain A/AAAA records as appropriate.
+- Detect common DNS configuration problems where verifiable.
+- Inspect GitHub Pages configuration and domain verification information when permitted by the API.
+- Show HTTPS configuration or certificate status only when supported by actual evidence.
+- Provide clear Pending, Configured, Verification Required, HTTPS Pending, Active, and Error states where appropriate.
+- Include troubleshooting guidance.
+- Preserve the original GitHub Pages URL as a fallback.
+- Warn users about DNS propagation and the risks of misconfigured domains.
+- Never claim a domain is active merely because it was saved in application settings.
+
+Use the hosting provider's actual configuration and API capabilities.
+
+A GitHub Pages site generally has one custom domain configured for that site. Do not assume that arbitrary domains or multiple custom domains can all be independently attached to the same Pages site.
+
+If DNS verification requires a GitHub account or organization permission, guide the user through the required authenticated setup.
+
+Do not invent DNS values. Show the provider's documented values and clearly indicate which records the user must configure.
+
+Do not attempt to change DNS automatically unless a supported DNS provider integration has been explicitly configured and authorized.
+
+If automated DNS changes are supported in the future, implement them through a secure backend with narrowly scoped credentials, explicit authorization, audit logging, and confirmation before destructive changes.
+
+---
+
+9. UNIVERSAL URL MANAGER — CRITICAL REQUIREMENT
+
+Implement a central URL management service.
+
+This is a core feature, not an optional enhancement.
+
+Every relevant part of the application must use the shared URL Manager instead of independently constructing URLs.
+
+The service must distinguish among:
+
+1. Repository-relative paths.
+2. GitHub Pages base paths.
+3. GitHub Pages custom domains.
+4. Absolute internal website URLs.
+5. Raw GitHub content URLs.
+6. External URLs.
+7. Explicit CDN or asset-hosting URLs.
+8. URLs used by deployment and API services.
+
+The URL Manager must:
+
+- Generate the correct website URL for the active repository.
+- Respect the repository's publishing mode and base path.
+- Use the configured custom domain only when the domain is correctly associated with the relevant published site.
+- Generate correct URLs for published HTML files and image assets.
+- Preserve the original GitHub Pages URL as a fallback.
+- Respect nested paths and filenames.
+- Correctly handle URL encoding.
+- Preserve query strings and fragments when rewriting eligible URLs.
+- Avoid double prefixes and duplicated slashes.
+- Respect path case and file extensions.
+- Detect malformed URLs and unsupported mappings.
+- Distinguish relative URLs from external URLs.
+- Never rewrite unrelated external links.
+- Never rewrite GitHub API endpoints or raw-content links as though they were website URLs.
+- Avoid rewriting CSS, JavaScript, HTML, or Markdown blindly.
+- Provide a preview of proposed URL changes.
+- Show which files and references will be changed before applying a bulk rewrite.
+- Keep an audit summary of modified paths and results.
+- Support a dry-run mode.
+- Report broken or unresolved references.
+
+Safe URL migration
+
+When a user changes the custom domain:
+
+1. Validate the new domain input.
+2. Verify the associated repository and publishing configuration.
+3. Determine whether the target paths are actually served through that domain.
+4. Identify eligible internal references.
+5. Generate a dry-run report.
+6. Let the user review proposed changes.
+7. Apply only approved changes.
+8. Commit changes through the authorized GitHub workflow.
+9. Re-check links and deployment status.
+10. Preserve a rollback path.
+
+Do not globally replace all occurrences of the old domain in all files.
+
+Do not modify external URLs, documentation examples, credentials, API endpoints, or unrelated text.
+
+For static sites, prefer correct relative URLs and an appropriate configurable base path when that avoids unnecessary source-file rewrites.
+
+Do not claim that arbitrary files in private repositories or files hosted on another service automatically become available under the custom domain.
+
+Only generate a custom-domain URL for content that is actually accessible through the configured published site or an explicitly configured proxy/CDN.
+
+---
+
+10. DEPLOYMENT CENTER
+
+Implement a deployment dashboard using real GitHub data.
+
+Features:
+
+- View relevant GitHub Actions workflow runs.
+- Show queued, running, successful, cancelled, and failed states when returned by GitHub.
+- Show run timestamps and commit information where available.
+- Provide links to the actual GitHub Actions run and logs.
+- Display failure messages where accessible.
+- Allow retrying or dispatching a workflow only when permissions and workflow configuration support it.
+- Explain when a workflow requires a commit or a manual GitHub action.
+- Display deployment URL only when grounded in actual repository configuration.
+- Provide deployment history.
+- Support rollback through Git-based changes or a verified prior commit, with confirmation.
+- Never pretend that a GitHub Actions run succeeded when it did not.
+
+A deployment workflow must:
+
+1. Check out the repository.
+2. Install dependencies reproducibly.
+3. Run type checking and tests.
+4. Build the production website.
+5. Publish the configured output directory.
+6. Report failures clearly.
+7. Preserve any existing valid deployment setup unless migration is necessary.
+
+Configure GitHub Pages or another supported deployment target explicitly.
+
+A successful file upload to a repository is not proof that GitHub Pages is configured or that the website has been published.
+
+Document the repository permissions and Pages settings needed for the workflow.
+
+---
+
+11. GITHUB ACTIONS — WEBSITE DEPLOYMENT
+
+Create a maintainable workflow under:
+
+".github/workflows/website.yml"
+
+Requirements:
+
+- Trigger on appropriate pushes and optionally manual dispatch.
+- Use explicit permissions with least privilege.
+- Pin third-party actions to reviewed versions or immutable commit SHAs as appropriate.
+- Use reproducible dependency installation.
+- Run formatting, type checking, and tests.
+- Build the production website.
+- Deploy the correct build directory.
+- Handle failures with useful logs.
+- Avoid committing generated secrets.
+- Avoid unnecessary workflow permissions.
+- Support GitHub Pages base paths and custom-domain publishing requirements.
+- Do not overwrite a custom domain configuration accidentally.
+- Provide clear setup instructions for GitHub Pages.
+- Ensure custom domains and "CNAME" files are handled consistently with the selected publishing configuration.
+
+If the current repository uses a different hosting provider, preserve it unless there is a justified reason to migrate.
+
+Document the expected repository settings, branch configuration, workflow permissions, and deployment prerequisites.
+
+---
+
+12. CAPACITOR AND ANDROID APPLICATION
+
+Create an Android application from the same primary web application codebase.
+
+Use Capacitor if compatible with the existing project.
+
+Requirements:
+
+- Preserve an existing Android application ID if one already exists.
+- Preserve existing application identity and branding.
+- Provide appropriate Android icons, splash screen, app name, and version metadata.
+- Use a responsive WebView-based application shell.
+- Integrate Android network monitoring.
+- Implement the mandatory startup Network Gate.
+- Handle app resume and reconnection.
+- Support the required external-link handling.
+- Handle system Back navigation appropriately.
+- Use secure WebView defaults.
+- Do not enable arbitrary file access or unsafe WebView settings unnecessarily.
+- Avoid loading untrusted external pages inside a privileged application origin.
+- Use the system browser for links that should not be opened inside the app.
+- Request only necessary Android permissions.
+- Test on a real Android device where possible.
+
+The Android application must use the same core application logic as the website. Platform-specific code may be added when necessary, but do not create an entirely separate application with duplicated features.
+
+Document all prerequisites for Android builds, including the JDK, Android SDK, Gradle, Node.js, and package manager.
+
+Do not claim a native Android build succeeded unless it was actually built.
+
+---
+
+13. MANDATORY NETWORK GATE
+
+The Android application must not expose the main PocketHost Studio interface until a valid network connection and a successful HTTPS connectivity check have been established.
+
+Implement the following startup sequence:
+
+1. Launch the native application shell.
+2. Show a branded loading/connectivity screen.
+3. Check network availability using Android connectivity APIs where available.
+4. Perform an HTTPS request to a configured, reliable health-check endpoint.
+5. Apply a finite timeout and a bounded retry strategy.
+6. If the check succeeds, initialize or reveal the main application interface.
+7. If the check fails, show an offline or connection-error screen.
+8. Provide Retry and Exit actions.
+9. Retry when the user taps Retry.
+10. Recheck connectivity when the application resumes from the background.
+11. Monitor network changes while the application is running.
+12. If connectivity is lost, stop new network-dependent actions and show an appropriate connection status.
+13. When connectivity returns, resume safely and refresh stale information.
+
+Do not block the Android main/UI thread during network requests.
+
+Use proper coroutine or asynchronous networking patterns appropriate to the selected Android implementation.
+
+Network gate accuracy
+
+A network interface being available does not guarantee that the required server is reachable.
+
+Distinguish among:
+
+- No network.
+- Connected to a network but no internet access.
+- Internet available but health-check server unreachable.
+- Authentication failure.
+- GitHub API rate limiting.
+- GitHub API permission error.
+- Application backend unavailable.
+
+Do not label every server-side failure as "No Internet".
+
+Use a configurable HTTPS health-check endpoint with a documented expected response.
+
+Prefer a lightweight endpoint under the application's control or another explicitly approved, reliable endpoint.
+
+Do not make the gate depend solely on an endpoint that is likely to block automated or mobile clients.
+
+Avoid an infinite loading screen. Provide a timeout, retry, and a clear error message.
+
+Do not cache a successful network check as permanent authorization.
+
+If the application loses network access after launch, network-dependent operations must be disabled or fail safely. The application must not pretend that GitHub changes succeeded while offline.
+
+Website network gate
+
+Apply a corresponding connection check to the browser-based website when the user enters or reloads the application.
+
+Use a visible loading and retry state.
+
+Do not expose privileged functionality when its required backend or authentication service is unavailable.
+
+Browser limitations mean this is not an absolute security boundary against a determined user. Enforce sensitive authorization on the server where a backend exists.
+
+---
+
+14. PWA INSTALL SUPPORT
+
+Provide a Progressive Web App configuration where compatible with the chosen architecture.
+
+Include:
+
+- A valid web app manifest.
+- App name and short name.
+- Appropriate application icons.
+- Theme and background colors.
+- Suitable display mode.
+- Install guidance for supported browsers.
+- A clear update strategy.
+
+Respect the network-required behavior.
+
+Do not create a service worker that silently allows the main application to run fully offline when the product requires network connectivity.
+
+If a service worker is used, restrict caching to safe static resources and ensure that the application shell still checks connectivity before exposing the main interface.
+
+Never cache GitHub tokens, authenticated API responses, or private repository contents in an unsafe way.
+
+Do not claim that every browser supports installation in the same way.
+
+---
+
+15. GITHUB API SERVICE, RATE LIMITING, AND ERRORS
+
+Create a centralized GitHub API service.
+
+Requirements:
+
+- Use the official GitHub REST API where appropriate.
+- Handle authentication and permissions explicitly.
+- Respect rate-limit headers.
+- Handle HTTP 401, 403, 404, 409, 422, 429 where applicable, and 5xx responses.
+- Handle pagination.
+- Handle timeouts and network errors.
+- Retry only safe, appropriate requests.
+- Use bounded exponential backoff with jitter when suitable.
+- Respect server-provided retry information.
+- Do not repeatedly retry forbidden or unauthorized requests.
+- Handle secondary rate limits.
+- Display understandable error messages.
+- Preserve diagnostic details without exposing secrets.
+- Do not swallow exceptions silently.
+- Do not assume an API response has the expected structure without validation.
+- Prevent duplicate operations caused by repeated button taps.
+
+Separate user-facing messages from internal diagnostic logs.
+
+Do not claim GitHub API changes succeeded until confirmed by a successful response.
+
+---
+
+16. TOKEN SECURITY AND AUTHENTICATION ARCHITECTURE
+
+Security is a core requirement.
+
+A GitHub token embedded in client-side HTML, JavaScript, TypeScript, a bundled Android asset, or a public repository can be extracted.
+
+Do not claim that client-side encryption alone makes a permanent embedded secret safe.
+
+Inspect the existing credential system and migrate it safely.
+
+Preferred architecture for a public multi-user service:
+
+- GitHub OAuth or GitHub App authorization where appropriate.
+- A trusted backend for confidential credentials and sensitive operations.
+- Secure server-side token storage.
+- Short-lived sessions where suitable.
+- Narrowly scoped permissions.
+- CSRF protections where applicable.
+- Input validation and authorization checks on the server.
+- Rate limiting and abuse prevention.
+- Audit logs without secrets.
+- Secure secret management in deployment workflows.
+
+If a backend is not available, provide a clearly documented single-user or personal-use mode using user-supplied credentials with minimum necessary scopes.
+
+Never place a client secret or privileged long-lived token in public frontend code.
+
+For personal-use token storage:
+
+- Prefer an appropriate platform-secure storage mechanism in the Android application where available.
+- Avoid logging or exporting tokens.
+- Never include credentials in settings exports or backups.
+- Do not store tokens in repository files.
+- Explain the limitations of browser-based local storage.
+- Provide safe logout and credential removal.
+- Avoid printing tokens in error messages or debugging output.
+
+Do not silently upload existing local tokens to a new server.
+
+Do not make an OAuth flow appear implemented if the required callback, server-side exchange, state validation, and token handling are missing.
+
+---
+
+17. SAFE PREVIEW, FILE VALIDATION, AND DESTRUCTIVE ACTIONS
+
+Implement a safe preview system.
+
+Requirements:
+
+- Treat repository contents as untrusted input.
+- Avoid injecting untrusted strings directly into privileged application DOM using unsafe innerHTML.
+- Use safe DOM APIs and text rendering.
+- If HTML preview is supported, isolate it in a sandboxed iframe or another appropriate isolated context.
+- Do not expose privileged application APIs to untrusted preview content.
+- Avoid executing untrusted JavaScript in the application's trusted origin.
+- Sanitize or restrict supported content where appropriate.
+- Do not allow arbitrary uploaded files to execute with application privileges.
+- Provide explicit warnings for potentially active content.
+
+For destructive actions:
+
+- Show the target repository, branch, path, and action.
+- Require explicit confirmation.
+- Prevent accidental repeated submissions.
+- Use a clear final confirmation for bulk deletes or destructive rollback.
+- Preserve the previous content or commit history whenever possible.
+- Report partial failures precisely.
+
+The previous five-second delete countdown, if present in the original project, must be inspected and preserved or replaced only with an equally clear or safer interaction. Do not remove an existing safety behavior without documenting the reason.
+
+---
+
+18. PREVIEW, BROKEN LINK CHECK, AND ROLLBACK
+
+Implement:
+
+Preview
+
+- Preview supported HTML files.
+- Support a suitable mobile/desktop preview mode.
+- Distinguish local draft preview from published website preview.
+- Clearly identify preview limitations.
+- Avoid treating a local preview as proof of successful deployment.
+
+Broken Link Check
+
+Check relevant internal references in supported files.
+
+Where applicable, inspect:
+
+- HTML links.
+- HTML image sources.
+- CSS "url(...)" references.
+- Common JavaScript asset references.
+- Relevant Markdown links.
+- Base paths and custom-domain mappings.
+
+Requirements:
+
+- Handle relative paths correctly.
+- Respect repository subpaths and configured deployment base paths.
+- Avoid blindly modifying URLs.
+- Distinguish unresolved internal references from external URLs that could not be reached.
+- Report findings and locations.
+- Offer a dry-run report before applying automatic fixes.
+
+Rollback
+
+- Use Git commit history and supported GitHub operations.
+- Identify the exact target commit or version.
+- Show the files or changes affected where practical.
+- Require explicit confirmation.
+- Preserve a clear recovery path.
+- Report partial failure.
+- Never reset or force-push a user's repository without explicit authorization.
+- Prefer a new revert commit or a safe restore operation over destructive history rewriting.
+
+---
+
+19. BACKUP, RESTORE, AND COMMIT HISTORY
+
+Implement:
+
+- Repository commit history.
+- Commit details where available.
+- File history where available.
+- Backup/export of application settings.
+- Export of repository lists and non-sensitive preferences.
+- Import with schema validation.
+- Preview of settings changes before import.
+- Backup of selected repository files where feasible.
+- Restore through supported GitHub operations.
+
+Never export:
+
+- GitHub tokens.
+- OAuth client secrets.
+- Private keys.
+- Backend credentials.
+- Other sensitive authentication material.
+
+Make clear that application settings backup is not the same as a complete GitHub repository backup.
+
+---
+
+20. GLOBAL SEARCH AND QUICK ACTIONS
+
+Implement a responsive global search that can search available repository metadata and file listings.
+
+Features:
+
+- Search filenames and paths.
+- Search configured repositories.
+- Find known domains.
+- Find deployment runs where data is available.
+- Filter by file type.
+- Quick actions for New File, Upload, Create Folder, Copy URL, Preview, Domain Manager, and Deployment Center.
+- Keyboard shortcuts on desktop where practical.
+- Touch-friendly controls on mobile.
+
+Do not claim to search private repository content unless the necessary API access and implementation actually support it.
+
+Respect GitHub API limits and avoid loading every repository file unnecessarily.
+
+---
+
+21. SETTINGS, LANGUAGE, AND THEMES
+
+Settings must include:
+
+- Dark mode.
+- Light mode.
+- Optional system theme if appropriate.
+- Bengali language.
+- English language.
+- Repository defaults.
+- Domain settings.
+- Deployment preferences.
+- Notifications.
+- Network-check settings where safe.
+- App version and build information.
+- Help and troubleshooting.
+- Privacy and security information.
+- Settings export/import.
+
+All user-facing strings should use a localization system rather than being scattered as hardcoded text.
+
+Use correct Bengali translations and natural English.
+
+Preserve existing settings and migrate older settings formats safely.
+
+Do not expose the internal GitHub token or product secrets in Settings.
+
+---
+
+22. DEPLOYMENT NOTIFICATIONS
+
+Provide useful notifications or in-app status messages for:
+
+- Upload completed.
+- Upload failed.
+- File update succeeded.
+- Domain configuration changed.
+- Deployment started.
+- Deployment succeeded.
+- Deployment failed.
+- Connectivity lost.
+- Connectivity restored.
+- New application version available, when verified.
+
+Do not send unsolicited push notifications without configuring the required infrastructure and permissions.
+
+In-app notifications must work without falsely claiming that an operation completed.
+
+For remote notifications, document the required backend or provider setup.
+
+---
+
+23. ANDROID APK/AAB GITHUB ACTIONS
+
+Create a workflow such as:
+
+".github/workflows/android.yml"
+
+Requirements:
+
+- Trigger on suitable pushes, tags, and manual dispatch.
+- Install a supported Node.js version.
+- Install dependencies using the lockfile.
+- Run type checking and tests.
+- Build the production web assets.
+- Synchronize the Capacitor Android project.
+- Configure a supported JDK and Android SDK environment.
+- Build the Android debug APK for testing.
+- Provide a release APK when signing is correctly configured.
+- Build the Android App Bundle (AAB) for Play Store distribution when configured.
+- Upload build artifacts.
+- Provide useful build logs.
+- Fail visibly if a required build step fails.
+- Never include keystores, passwords, or signing credentials in source control.
+- Use GitHub Actions secrets for signing credentials.
+- Do not fabricate signing configuration or credentials.
+
+Clearly distinguish:
+
+- Debug APK.
+- Signed release APK.
+- Release AAB.
+
+A successful debug build does not prove that the release build is signed or ready for Play Store distribution.
+
+Provide documentation for setting up release signing securely.
+
+---
+
+24. HELP CENTER AND VERSION INFORMATION
+
+Provide in-app documentation for:
+
+- Connecting GitHub.
+- Adding repositories.
+- Uploading and editing files.
+- Creating folders.
+- Configuring GitHub Pages.
+- Adding a custom domain.
+- Setting up DNS records.
+- Understanding HTTPS status.
+- Using the URL Manager.
+- Troubleshooting GitHub API limits.
+- Understanding network-gate errors.
+- Downloading APK/AAB builds.
+- Recovering from failed deployments.
+- Backing up and restoring settings.
+
+Display:
+
+- Application version.
+- Build number or commit identifier where available.
+- Current platform.
+- Relevant release information.
+- Links to the actual repository and documentation when configured.
+
+Do not invent a version number, support URL, repository URL, or developer contact address.
+
+Preserve valid project-specific links discovered in the existing source.
+
+---
+
+25. ACCESSIBILITY, PERFORMANCE, AND RELIABILITY
+
+Requirements:
+
+- Fast initial loading.
+- Avoid unnecessary API calls.
+- Paginate or lazily load large file lists where appropriate.
+- Avoid blocking the main thread.
+- Use request cancellation where appropriate.
+- Handle app background/resume transitions.
+- Handle large upload failures gracefully.
+- Validate file sizes and supported types according to actual capabilities.
+- Avoid unbounded memory usage when handling large files.
+- Keep the interface usable on low- to mid-range Android devices.
+- Use accessible labels and keyboard focus.
+- Support readable text scaling.
+- Handle narrow screens and landscape orientation.
+- Avoid unnecessary background work.
+- Provide meaningful loading, empty, success, and error states.
+
+Do not promise performance numbers without measuring them.
+
+---
+
+26. TESTING AND QUALITY ASSURANCE
+
+Create automated tests appropriate to the project.
+
+At minimum, test:
+
+1. Existing settings migration.
+2. Repository switching.
+3. File path handling.
+4. Create/update/delete operations with correct SHA behavior.
+5. Rename/move conflict handling.
+6. Bulk-upload partial failures.
+7. URL generation for GitHub Pages project sites.
+8. URL generation for root sites and custom domains.
+9. Relative path handling.
+10. Safe URL rewriting and preservation of external URLs.
+11. Custom-domain validation.
+12. DNS/HTTPS status handling.
+13. Network Gate success and failure states.
+14. Timeout and retry behavior.
+15. GitHub API error handling.
+16. Rate-limit handling.
+17. Token redaction.
+18. Safe preview isolation.
+19. Backup/import validation.
+20. Website production build.
+21. Android debug build.
+22. Release build configuration checks.
+23. GitHub Actions workflow validity where practical.
+24. Mobile layout and accessibility checks.
+
+Use mocked API responses in automated tests where appropriate, but never present mocked results as real production data.
+
+If a test cannot be executed because the environment lacks Android SDK components, credentials, network access, or other dependencies, report the exact limitation. Do not claim that it passed.
+
+---
+
+27. README AND SETUP DOCUMENTATION
+
+Create a complete README covering:
+
+- Project overview.
+- Current feature list.
+- Architecture.
+- Requirements.
+- Local development.
+- Dependency installation.
+- Production build.
+- GitHub connection and permission requirements.
+- GitHub Pages configuration.
+- Custom-domain setup.
+- DNS instructions.
+- HTTPS configuration.
+- URL Manager behavior.
+- GitHub Actions website deployment.
+- Android application setup.
+- Capacitor configuration.
+- APK/AAB workflow.
+- Release signing.
+- Network Gate configuration.
+- Authentication and security architecture.
+- Backup and restore.
+- Troubleshooting.
+- Known limitations.
+- Testing commands.
+
+Provide exact commands and file locations appropriate to the final implementation.
+
+Do not invent secrets or instruct users to commit them.
+
+---
+
+28. IMPLEMENTATION PHASES
+
+Work in the following order.
+
+Phase 1 — Source Audit
+
+Inspect the uploaded project and document its actual architecture, current features, critical bugs, security concerns, and build configuration.
+
+Phase 2 — Preservation and Architecture
+
+Create a feature-preservation map and a safe migration plan. Establish a working baseline before refactoring.
+
+Phase 3 — Core Application
+
+Implement the dashboard, repository switcher, file explorer, editor, uploads, asset management, API service, error handling, and settings.
+
+Phase 4 — Custom Domain and URL Manager
+
+Implement domain configuration, publishing-aware URL generation, safe URL migration, validation, and rollback support.
+
+Phase 5 — Deployment and Quality Tools
+
+Implement workflow visibility, deployment history, preview, broken-link checking, backup/restore, commit history, search, and notifications.
+
+Phase 6 — Website and PWA
+
+Build and validate the responsive website, production configuration, installation metadata, and required network gate behavior.
+
+Phase 7 — Android Application
+
+Integrate Capacitor, preserve the application identity, implement the native Network Gate, handle connectivity changes, and configure Android builds.
+
+Phase 8 — GitHub Actions
+
+Implement and validate website deployment and Android build workflows, with least-privilege permissions and secure release signing.
+
+Phase 9 — Final Validation
+
+Run available tests, type checks, production builds, Android builds, and security checks. Fix discovered issues.
+
+Phase 10 — Delivery
+
+Provide the complete updated project and explain how to deploy the website, configure a custom domain, build the APK/AAB, and download release artifacts.
+
+Do not stop after Phase 1 or return only a design proposal.
+
+If the task exceeds the available execution context, finish a coherent working milestone, document what remains, and provide a precise continuation plan.
+
+---
+
+29. FINAL ACCEPTANCE CRITERIA
+
+The project is acceptable only when the following conditions are met or their uncompleted portions are explicitly documented:
+
+- The original project has been inspected.
+- Existing working features have been preserved or safely migrated.
+- The website can be built for browser deployment.
+- The same primary web application can be packaged as an Android application.
+- The dashboard displays real repository data.
+- Repository switching works correctly.
+- File operations use the required GitHub API fields and safe error handling.
+- Asset URLs reflect the actual publishing configuration.
+- Custom-domain states are based on verifiable configuration and status.
+- URL rewriting is selective, previewable, and reversible.
+- External links and unrelated source content are preserved.
+- GitHub API limits and permission errors are handled correctly.
+- Secrets are not exposed in public source or build logs.
+- The Android application blocks access to the main interface until its required network check succeeds.
+- Connectivity loss and recovery are handled safely.
+- The website's network gate is implemented within browser security limitations.
+- PWA behavior does not bypass the network-required application entry rule.
+- Website deployment is automated through GitHub Actions.
+- Android APK/AAB builds are automated through GitHub Actions.
+- Build artifacts are uploaded only when generated successfully.
+- Tests are executed where possible and their results are reported honestly.
+- README documentation matches the actual implementation.
+- No fake buttons, fabricated deployment states, placeholder success messages, or invented credentials remain.
+
+FINAL INSTRUCTION
+
+Begin by examining the uploaded ZIP or source files.
+
+Do not assume that the original implementation matches this specification. The uploaded source code is the authority for the existing application's behavior and structure.
+
+First identify what already works, what is broken, what must be preserved, and what needs to be added. Then implement the upgrade incrementally.
+
+Deliver a complete, maintainable, security-conscious PocketHost Studio project that supports direct website use and an Android app, with GitHub Actions automation, publishing-aware custom-domain handling, and a mandatory network gate in the Android application.
+
+Never sacrifice existing functionality, user data, security, or build reliability merely to produce a visually impressive demo.
